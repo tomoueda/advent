@@ -1,4 +1,3 @@
-
 class V:
     def __init__(self, *args):
         self.coor = tuple(args) 

@@ -1,12 +1,24 @@
 import os
 import sys
 import urllib.request
+from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
 _here = Path(sys.argv[0]).resolve()
 _dirs = [_here, *_here.parents]
 
+
+class Grid:
+    def __init__(self, s):
+        rows = s.split('\n')
+        self.grid = defaultdict(lambda: None)
+        for j in range(len(rows)):
+            for i in range(len(rows[0])):
+                self.grid[(i, j)] = rows[j][i]
+
+    def __repr__(self):
+        print(self.grid)
 
 def _load_env():
     for d in _dirs:
