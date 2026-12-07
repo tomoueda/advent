@@ -3,3 +3,4 @@ include/
 lib/
 .env
 *.swp
+__pycache__/
