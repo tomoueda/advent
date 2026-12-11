@@ -4,6 +4,7 @@ import urllib.request
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
+from tools import V
 
 _here = Path(sys.argv[0]).resolve()
 _dirs = [_here, *_here.parents]
@@ -15,10 +16,24 @@ class Grid:
         self.grid = defaultdict(lambda: None)
         for j in range(len(rows)):
             for i in range(len(rows[0])):
-                self.grid[(i, j)] = rows[j][i]
+                self.grid[V(i, j)] = rows[j][i]
+        self.width = len(rows[0])
+        self.height = len(rows)
 
     def __repr__(self):
-        print(self.grid)
+        return str({
+            "grid": self.grid.__repr__(),
+            "width": self.width,
+            "height": self.height,
+            })
+
+    def find_sets(self, char):
+        s = set()
+        for k, v in self.grid.items():
+            if v == char:
+                s.add(k)
+        return s
+                
 
 def _load_env():
     for d in _dirs:
